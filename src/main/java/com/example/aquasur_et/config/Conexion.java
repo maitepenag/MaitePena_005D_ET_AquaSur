@@ -7,12 +7,12 @@ import java.sql.SQLException;
 public class Conexion {
 
     private static final String URL =
-            "jdbc:mysql://localhost:3306/aquasur?useSSL=false&serverTimezone=UTC";
+            "jdbc:mysql://localhost:3306/aquasur";
 
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
+    private static final String USUARIO = "root";
+    private static final String CLAVE = "";
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
 }

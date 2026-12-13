@@ -8,7 +8,7 @@ public class TestConexion {
     public static void main(String[] args) {
         try (Connection conn = Conexion.getConnection()) {
             if (conn != null) {
-                System.out.println("Conexión de Base de Datos Excitosa");
+                System.out.println("Conexión de Base de Datos Exitosa");
             }
         } catch (SQLException e) {
             System.out.println("Error al conectar a MySQL: " + e.getMessage());
