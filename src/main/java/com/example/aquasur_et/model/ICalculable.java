@@ -4,5 +4,5 @@ public interface ICalculable {
     double calcularValorBase();
     double calcularDescuento();
     double calcularRecargo();
-    int calcularValorFinal();
+    int calcularTotal();
 }
