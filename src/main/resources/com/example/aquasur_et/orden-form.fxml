@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefWidth="400.0" spacing="10.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.aquasur_et.controller.OrdenFormController">
+    <padding>
+        <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" text="Nueva orden">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+    </Label>
+
+    <GridPane hgap="10.0" vgap="8.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="115.0" prefWidth="120.0" />
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="220.0" />
+        </columnConstraints>
+
+        <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtCodigo" promptText="AQ-001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <ComboBox fx:id="cmbCliente" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Fecha ingreso:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtFecha" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Tipo servicio:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <ComboBox fx:id="cmbTipoServicio" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Modalidad:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <ComboBox fx:id="cmbModalidad" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <TextField fx:id="txtEstado" editable="false" text="PENDIENTE" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+    </GridPane>
+
+    <Separator />
+
+    <VBox fx:id="boxLavadoPeso" spacing="6.0">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Label prefWidth="115.0" text="Peso (kg):" />
+            <TextField fx:id="txtPesoKg" promptText="Mínimo 1 kg" HBox.hgrow="ALWAYS" />
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="boxLavadoSeco" managed="false" spacing="6.0" visible="false">
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="115.0" prefWidth="120.0" />
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="220.0" />
+            </columnConstraints>
+            <Label text="Categoría:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <ComboBox fx:id="cmbCategoria" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <Label text="Cantidad:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtCantidadPrendas" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        </GridPane>
+    </VBox>
+
+    <Separator />
+
+    <VBox spacing="4.0">
+        <HBox>
+            <Label text="Valor base:" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblValorBase" text="$0" />
+        </HBox>
+        <HBox>
+            <Label text="Descuento (10%):" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblDescuento" text="$0" />
+        </HBox>
+        <HBox>
+            <Label text="Recargo exprés (20%):" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblRecargo" text="$0" />
+        </HBox>
+        <HBox>
+            <Label text="Valor final:">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblValorFinal" text="$0">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+        </HBox>
+    </VBox>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <padding>
+            <Insets top="8.0" />
+        </padding>
+        <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#handleCancelar" text="Cancelar" />
+        <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#handleGuardar" text="Guardar" />
+    </HBox>
+</VBox>
