@@ -5,6 +5,7 @@ import com.example.aquasur_et.dao.OrdenServicioDAO;
 import com.example.aquasur_et.model.Cliente;
 import com.example.aquasur_et.model.EstadoOrden;
 import com.example.aquasur_et.model.OrdenServicio;
+import com.example.aquasur_et.repository.AquaSurRepository;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -59,8 +60,7 @@ public class AquaSurController {
     @FXML private TableColumn<Cliente, String> colCliTelefono;
     @FXML private TableColumn<Cliente, String> colCliCorreo;
 
-    private ClienteDAO clienteDAO = new ClienteDAO();
-    private OrdenServicioDAO ordenDAO = new OrdenServicioDAO();
+    private AquaSurRepository repository = new AquaSurRepository(new ClienteDAO(), new OrdenServicioDAO());
 
     private ObservableList<Cliente> listaClientes;
     private FilteredList<Cliente> clientesFiltrados;
@@ -98,11 +98,11 @@ public class AquaSurController {
         this.cmbFiltroEstado.getSelectionModel().selectFirst();
 
         try {
-            this.listaClientes = FXCollections.observableArrayList(this.clienteDAO.read());
+            this.listaClientes = FXCollections.observableArrayList(this.repository.listarClientes());
             this.clientesFiltrados = new FilteredList<>(this.listaClientes, c -> true);
             this.tableClientes.setItems(this.clientesFiltrados);
 
-            this.listaOrdenes = FXCollections.observableArrayList(this.ordenDAO.read());
+            this.listaOrdenes = FXCollections.observableArrayList(this.repository.listarOrdenes());
             this.ordenesFiltradas = new FilteredList<>(this.listaOrdenes, o -> true);
             this.tableOrdenes.setItems(this.ordenesFiltradas);
             actualizarResumenOrdenes();
@@ -211,7 +211,7 @@ public class AquaSurController {
             stage.showAndWait();
 
             if (controller.isGuardado()) {
-                this.listaOrdenes.setAll(this.ordenDAO.read());
+                this.listaOrdenes.setAll(this.repository.listarOrdenes());
                 filtrarOrdenes();
             }
         } catch (IOException | SQLException e) {
@@ -261,7 +261,7 @@ public class AquaSurController {
         Optional<ButtonType> res = alerta.showAndWait();
         if (res.isPresent() && res.get() == ButtonType.OK) {
             try {
-                this.ordenDAO.delete(seleccionada);
+                this.repository.eliminarOrden(seleccionada);
                 this.listaOrdenes.remove(seleccionada);
                 actualizarResumenOrdenes();
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Gestión de órdenes", "Orden eliminada exitosamente.");
@@ -288,7 +288,7 @@ public class AquaSurController {
         if (res.isPresent() && res.get() == ButtonType.OK) {
             try {
                 seleccionada.marcarComoEntregada();
-                this.ordenDAO.update(seleccionada);
+                this.repository.actualizarOrden(seleccionada);
                 this.tableOrdenes.refresh();
                 actualizarBotonesOrden(seleccionada);
                 filtrarOrdenes();
@@ -318,20 +318,20 @@ public class AquaSurController {
             cli.setCorreo(this.txtCorreo.getText());
 
             if (this.clienteEditable == null) {
-                if (this.clienteDAO.buscarPorRut(cli.getRut()) != null) {
+                if (this.repository.buscarPorRut(cli.getRut()) != null) {
                     mostrarAlerta(Alert.AlertType.WARNING, "Clientes", "Ya existe un cliente con el RUT " + cli.getRut());
                     return;
                 }
-                this.clienteDAO.create(cli);
+                this.repository.guardarCliente(cli);
                 this.listaClientes.add(cli);
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Gestión de clientes", "Cliente registrado exitosamente.");
             } else {
-                this.clienteDAO.update(cli);
+                this.repository.actualizarCliente(cli);
                 int indice = this.listaClientes.indexOf(this.clienteEditable);
                 if (indice >= 0) {
                     this.listaClientes.set(indice, cli);
                 }
-                this.listaOrdenes.setAll(this.ordenDAO.read());
+                this.listaOrdenes.setAll(this.repository.listarOrdenes());
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Gestión de clientes", "Cliente actualizado exitosamente.");
             }
 
@@ -384,7 +384,7 @@ public class AquaSurController {
         Optional<ButtonType> res = alerta.showAndWait();
         if (res.isPresent() && res.get() == ButtonType.OK) {
             try {
-                this.clienteDAO.delete(seleccionado);
+                this.repository.eliminarCliente(seleccionado);
                 this.listaClientes.remove(seleccionado);
                 if (this.clienteEditable != null && this.clienteEditable.equals(seleccionado)) {
                     handleLimpiarCliente(null);

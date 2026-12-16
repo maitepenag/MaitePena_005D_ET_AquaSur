@@ -1,5 +1,6 @@
 package com.example.aquasur_et.controller;
 
+import com.example.aquasur_et.dao.ClienteDAO;
 import com.example.aquasur_et.dao.OrdenServicioDAO;
 import com.example.aquasur_et.model.CategoriaPrenda;
 import com.example.aquasur_et.model.Cliente;
@@ -8,6 +9,7 @@ import com.example.aquasur_et.model.LavadoPeso;
 import com.example.aquasur_et.model.LavadoSeco;
 import com.example.aquasur_et.model.Modalidad;
 import com.example.aquasur_et.model.OrdenServicio;
+import com.example.aquasur_et.repository.AquaSurRepository;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -46,7 +48,7 @@ public class OrdenFormController {
     @FXML private Label lblRecargo;
     @FXML private Label lblValorFinal;
 
-    private OrdenServicioDAO ordenDAO = new OrdenServicioDAO();
+    private AquaSurRepository repository = new AquaSurRepository(new ClienteDAO(), new OrdenServicioDAO());
     private NumberFormat formatoMoneda = NumberFormat.getCurrencyInstance(new Locale("es", "CL"));
     private DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -182,10 +184,10 @@ public class OrdenFormController {
                         return;
                     }
                 }
-                this.ordenDAO.create(orden);
+                this.repository.guardarOrden(orden);
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Gestión de órdenes", "Orden registrada exitosamente.");
             } else {
-                this.ordenDAO.update(orden);
+                this.repository.actualizarOrden(orden);
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Gestión de órdenes", "Orden actualizada exitosamente.");
             }
 
