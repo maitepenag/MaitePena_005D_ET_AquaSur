@@ -3,18 +3,13 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 
 <VBox prefWidth="400.0" spacing="10.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.aquasur_et.controller.OrdenFormController">
     <padding>
         <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
     </padding>
 
-    <Label fx:id="lblTituloFormulario" text="Nueva orden">
-        <font>
-            <Font name="System Bold" size="16.0" />
-        </font>
-    </Label>
+    <Label fx:id="lblTituloFormulario" style="-fx-font-weight: bold; -fx-font-size: 16px;" text="Nueva orden" />
 
     <GridPane hgap="10.0" vgap="8.0">
         <columnConstraints>
@@ -70,30 +65,22 @@
         <HBox>
             <Label text="Valor base:" />
             <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="lblValorBase" text="$0" />
+            <Label fx:id="lblValorBase" text="\$0" />
         </HBox>
         <HBox>
             <Label text="Descuento (10%):" />
             <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="lblDescuento" text="$0" />
+            <Label fx:id="lblDescuento" text="\$0" />
         </HBox>
         <HBox>
             <Label text="Recargo exprés (20%):" />
             <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="lblRecargo" text="$0" />
+            <Label fx:id="lblRecargo" text="\$0" />
         </HBox>
         <HBox>
-            <Label text="Valor final:">
-                <font>
-                    <Font name="System Bold" size="12.0" />
-                </font>
-            </Label>
+            <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Valor final:" />
             <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="lblValorFinal" text="$0">
-                <font>
-                    <Font name="System Bold" size="12.0" />
-                </font>
-            </Label>
+            <Label fx:id="lblValorFinal" style="-fx-font-weight: bold; -fx-font-size: 12px;" text="\$0" />
         </HBox>
     </VBox>
 
